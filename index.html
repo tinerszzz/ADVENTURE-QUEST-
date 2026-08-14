@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUMSS QUEST — The Lost Archive</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#17231b;color:#243026;overflow:hidden}
+:root{--ink:#243026;--paper:#f9f8ee;--wood:#795d3c;--gold:#efbe3f;--grass:#69a04f;--sky:#9bc9d9}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:5px 5px;z-index:50}
+
+button{font:inherit;cursor:pointer;border:2px solid #243026;border-radius:10px;background:#e2d7b7;color:#243026;padding:10px 16px;font-weight:800;box-shadow:0 3px 0 #243026}
+button:hover{transform:translateY(-2px)}button:active{transform:translateY(2px);box-shadow:none}
+#app{height:100vh;display:flex;flex-direction:column}.hud{height:62px;background:#232d26;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:5}.hud strong{font-size:20px}.stats{display:flex;gap:18px;font-weight:700}
+.screen{flex:1;position:relative;overflow:auto;padding:25px}.center{display:grid;place-items:center;text-align:center;height:100%}
+.title{font-size:clamp(40px,7vw,76px);font-weight:1000;letter-spacing:2px}.subtitle{font-size:24px;font-weight:800;color:#795d3c}
+.panel{background:#f9f8ee;border:3px solid #243026;border-radius:16px;padding:22px;box-shadow:0 7px 0 #243026}.buttons{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:25px}
+.world{min-height:650px;position:relative;background:
+radial-gradient(circle at 18% 15%,#fff8 0 2%,transparent 3%),
+radial-gradient(circle at 72% 11%,#fff7 0 2%,transparent 3%),
+linear-gradient(#78b5cf 0 22%,#a8d2dc 22% 29%,#5d914b 29% 100%);
+border:5px solid #243026;border-radius:18px;overflow:hidden;box-shadow:inset 0 0 70px #24302655,0 10px 0 #0f1712}
+.ground{position:absolute;bottom:0;left:0;right:0;height:70%;background:
+repeating-linear-gradient(0deg,#91683f 0 42px,#795333 42px 45px),
+repeating-linear-gradient(90deg,transparent 0 58px,#65452f 58px 61px);opacity:.95}
+.ground:before,.ground:after{content:"";position:absolute;width:100%;height:100%;opacity:.22;background-image:radial-gradient(#f2d6a0 2px,transparent 3px);background-size:72px 58px}
+.ground:after{background-position:31px 22px}
+.cloud{position:absolute;background:#fff9;border-radius:50px;width:120px;height:34px;filter:blur(.2px);animation:drift 22s linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff9;border-radius:50%;bottom:8px}
+.cloud:before{width:45px;height:45px;left:20px}.cloud:after{width:55px;height:55px;left:58px}
+.cloud.c1{top:7%;left:5%}.cloud.c2{top:15%;left:60%;animation-duration:30s;transform:scale(.75)}
+.tree{position:absolute;font-size:58px;filter:drop-shadow(3px 4px 0 #243026);animation:sway 3s ease-in-out infinite alternate}
+.rock{position:absolute;font-size:28px;filter:drop-shadow(2px 3px 0 #243026)}
+.sign{position:absolute;background:#795d3c;color:#fff;border:3px solid #243026;border-radius:7px;padding:6px 10px;font-weight:900;box-shadow:0 4px 0 #243026;z-index:2}
+@keyframes drift{from{transform:translateX(-10vw)}to{transform:translateX(110vw)}}@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.grass{position:absolute;left:0;right:0;top:28%;height:30px;background:#69a04f;border-top:4px solid #365b32}
+.location{position:absolute;width:190px;padding:16px;text-align:center;background:linear-gradient(#f4e8c7,#cdbd91);border:3px solid #243026;border-radius:14px;box-shadow:0 7px 0 #243026,0 0 22px #fff4;transition:.2s;z-index:4}
+.location:hover{transform:translateY(-5px) scale(1.02)}.people{left:6%;top:38%}.society{left:30%;top:47%}.ideas{left:55%;top:35%}.change{right:6%;top:48%}
+.lock{font-size:12px;color:#795d3c}.npc{font-size:42px;display:block}.path{position:absolute;height:8px;background:#efbe3f;border-radius:10px;transform-origin:left center;z-index:1}.p1{left:18%;top:53%;width:19%;transform:rotate(15deg)}.p2{left:44%;top:52%;width:17%;transform:rotate(-20deg)}.p3{left:68%;top:49%;width:16%;transform:rotate(25deg)}
+.agent{position:absolute;z-index:3;width:44px;height:70px;transition:left .8s ease,top .8s ease;filter:drop-shadow(3px 4px 0 #243026)}.head{position:absolute;left:7px;top:0;width:30px;height:30px;background:#f4c491;border:3px solid #243026}.hair{position:absolute;left:5px;top:-5px;width:34px;height:10px;background:#7d5634;border:3px solid #243026}.body{position:absolute;left:9px;top:30px;width:26px;height:28px;background:#a0cdda;border:3px solid #243026}.leg{position:absolute;top:56px;width:10px;height:18px;background:#232d26;border:2px solid #243026}.l1{left:10px}.l2{left:25px}.arm{position:absolute;top:32px;width:9px;height:24px;background:#efbe3f;border:2px solid #243026}.a1{left:0}.a2{right:0}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:25px}.level{padding:20px;background:#e2d7b7;border:3px solid #243026;border-radius:14px;text-align:center}.level h3{margin:5px}.locked{opacity:.55}
+.question{max-width:900px;margin:auto}.choices{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}.choice{text-align:left;background:#fff}.choice.correct{background:#a9d38f}.choice.wrong{background:#e9aaa4}.progress{height:12px;background:#243026;border-radius:8px;overflow:hidden}.progress i{display:block;height:100%;background:#efbe3f}.feedback{margin:20px 0;padding:16px;border-radius:12px;font-weight:800}
+.archive{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.word{background:#fff;border:2px solid #243026;border-radius:10px;padding:14px}.word.locked{background:#cfc9b2}
+.toast{position:fixed;right:20px;bottom:20px;background:#232d26;color:#fff;padding:15px 20px;border-radius:12px;z-index:20;animation:pop .25s}.pulse{animation:pulse 1s infinite alternate}@keyframes pulse{to{transform:scale(1.05)}}@keyframes pop{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:800px){.levels{grid-template-columns:1fr 1fr}.choices{grid-template-columns:1fr}.location{width:145px}.stats{gap:8px;font-size:12px}}
+
+.story-wrap{min-height:100%;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(#111b2b,#31465b 55%,#1e2c20)}
+.story-sky{position:absolute;inset:0;overflow:hidden}.moon{position:absolute;right:10%;top:8%;font-size:75px;filter:drop-shadow(0 0 20px #fff8)}
+.stars{position:absolute;top:12%;left:5%;right:5%;font-size:25px;color:#fff9;letter-spacing:16px;animation:twinkle 2s ease-in-out infinite alternate}
+.mountain{position:absolute;bottom:0;width:0;height:0;border-left:260px solid transparent;border-right:260px solid transparent;border-bottom:280px solid #263c32}.m1{left:0}.m2{right:-80px;border-bottom-color:#1d3029}
+.story-panel{position:relative;z-index:2;width:min(900px,94%);padding:35px;text-align:center;color:#fff;background:linear-gradient(145deg,#1e2b25ee,#3c3025ee);border:4px solid #efbe3f;border-radius:22px;box-shadow:0 12px 0 #0d1510,0 0 50px #efbe3f33}
+.story-panel h1{font-size:clamp(38px,6vw,70px);margin:8px;color:#efbe3f;text-shadow:4px 4px #171d19}.story-badge{display:inline-block;padding:8px 15px;border:2px solid #efbe3f;border-radius:20px;font-weight:900;font-size:12px;letter-spacing:1px}.story-lead{font-size:22px;font-weight:800}.story-scene{display:flex;justify-content:space-around;align-items:end;margin:24px 0;font-size:58px;filter:drop-shadow(3px 4px #111)}.story-scene span:nth-child(2),.story-scene span:nth-child(4){animation:float 2.5s ease-in-out infinite alternate}.story-scene span:nth-child(3),.story-scene span:nth-child(5){animation:float 3s ease-in-out infinite alternate-reverse}
+.mission-chain{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:25px 0;color:#efbe3f}.mission-chain i{font-style:normal;color:#fff;font-size:25px}
+.sector-banner{position:relative;padding:20px;border-radius:18px;border:3px solid #243026;color:#fff;overflow:hidden}.sector-banner:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,#fff1 0 8px,transparent 8px 18px);pointer-events:none}
+.decor-strip{display:flex;justify-content:space-around;font-size:34px;padding:10px;background:#243026;color:#efbe3f;border-radius:12px;margin:12px 0}
+.quest-card{position:relative;overflow:hidden}.quest-card:after{content:"✦";position:absolute;right:12px;top:8px;color:#efbe3f;font-size:25px;animation:twinkle 1.3s infinite alternate}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}@keyframes float{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+</style>
+</head>
+<body><div id="app"></div>
+<script>
+const words=[
+[['IDENTITY','sense of self'],['PERSPECTIVE','a way of viewing an issue'],['EMPATHY','understanding another person’s feelings'],['DIVERSITY','differences among people or groups'],['PREJUDICE','a preconceived judgment']],
+[['INEQUALITY','unequal distribution of resources or opportunities'],['INSTITUTION','an established organization or social structure'],['SOCIALIZATION','the process of learning social norms and behaviors'],['NORM','an accepted rule or expectation'],['PHENOMENON','an observable event or occurrence']],
+[['ARGUMENT','reasons supporting a claim'],['EVIDENCE','facts that support a claim'],['CLAIM','a statement asserting a position'],['IMPLICATION','a possible effect or consequence'],['DISCOURSE','extended communication about a subject']],
+[['ADVOCACY','public support for a cause'],['REFORM','change intended to improve a system'],['CONTROVERSY','public disagreement or debate'],['MARGINALIZED','given less power or opportunity'],['TRANSFORMATION','significant change']]
+];
+const sectors=[
+['PEOPLE FOREST','🌳','People, identity, perspective, and empathy'],
+['SOCIETY CITY','🏙️','Society, institutions, inequality, and norms'],
+['IDEAS LIBRARY','📚','Arguments, evidence, claims, and discourse'],
+['CHANGE FORTRESS','🏰','Advocacy, reform, controversy, and transformation']
+];
+let state={screen:'title',sector:0,level:0,q:0,xp:0,archive:new Set(),done:new Set(),feedback:null};
+function hud(){return `<div class="hud"><strong>🧑‍🚀 HUMSS QUEST</strong><div class="stats">♥♥♥ &nbsp; ⭐ XP ${state.xp} &nbsp; 📖 ${state.archive.size}/20 &nbsp; 🗺️</div></div>`}
+function render(){document.getElementById('app').innerHTML=hud()+`<main class="screen">${view()}</main>`}
+function view(){
+if(state.screen==='story')return `<div class="story-wrap">
+<div class="story-sky"><div class="moon">🌙</div><div class="stars">✦　·　✧　·　✦　·　✧　·　✦</div><div class="mountain m1"></div><div class="mountain m2"></div></div>
+<div class="story-panel"><div class="story-badge">📜 ARCHIVE TRANSMISSION • YEAR 2047</div><h1>THE LOST ARCHIVE</h1>
+<p class="story-lead">Once, the HUMSS Archive held the vocabulary that connected people, society, ideas, and change.</p>
+<p>But during a mysterious digital storm, the Archive shattered into four sectors. The words scattered across the world, hidden behind clues, challenges, and locked levels.</p>
+<div class="story-scene"><span>🧑‍🚀</span><span>🌲</span><span>📚</span><span>🏙️</span><span>🏰</span><span>✨</span></div>
+<p><b>You are the Archive Agent.</b> Your task is to travel through the four sectors, recover the lost vocabulary, and restore the Archive before its final knowledge core disappears.</p>
+<div class="mission-chain"><b>EXPLORE</b><i>→</i><b>SCAN</b><i>→</i><b>DECODE</b><i>→</i><b>INVESTIGATE</b><i>→</i><b>DEPLOY</b></div>
+<button class="pulse" onclick="brief()">▶ ACCEPT THE MISSION</button></div></div>`;
+if(state.screen==='title')return `<div class="center"><div><div class="title">HUMSS QUEST</div><div class="title" style="font-size:45px">THE LOST ARCHIVE</div><p class="subtitle">A thematic, level-based vocabulary adventure</p><div class="panel" style="max-width:650px;margin:25px auto"><b>MISSION:</b> Recover vocabulary across four HUMSS sectors. Explore, decode, investigate, and deploy words in meaningful contexts.</div><div class="buttons"><button class="pulse" onclick="story()">▶ START GAME</button><button onclick="how()">⚙ HOW TO PLAY</button></div></div></div>`;
+if(state.screen==='brief')return `<div class="center"><div class="panel" style="max-width:800px"><h1>🧑‍🚀 MEET YOUR ARCHIVE AGENT</h1><div style="font-size:80px">🧑‍🚀</div><p>You're the Archive Agent. Your mission is to recover the lost vocabulary archive.</p><p><b>Explore → Scan → Decode → Investigate → Deploy → Restore</b></p><button onclick="world()">ENTER WORLD</button></div></div>`;
+if(state.screen==='how')return `<div class="center"><div class="panel" style="max-width:800px"><h1>HOW TO PLAY</h1><p>🖱️ Click locations and answers.</p><p>⭐ Earn XP for correct vocabulary recovery.</p><p>📖 Recovered words enter your Archive.</p><p>🔓 Complete each level to advance.</p><p>🏆 Clear all four sectors to reach the Final Mission.</p><button onclick="title()">BACK</button></div></div>`;
+if(state.screen==='world')return worldView();
+if(state.screen==='levels')return levelView();
+if(state.screen==='question')return questionView();
+if(state.screen==='archive')return archiveView();
+if(state.screen==='final')return finalView();
+if(state.screen==='complete')return `<div class="center"><div class="panel"><h1>🏆 ARCHIVE RESTORED!</h1><p class="subtitle">All four sectors recovered.</p><div style="font-size:65px">🏅 🏅 🏅 🏅</div><p><b>${state.xp} XP</b> • 20 vocabulary words recovered</p><button onclick="archive()">OPEN VOCABULARY ARCHIVE</button> <button onclick="title()">HOME</button></div></div>`;
+}
+function worldView(){return `<div class="decor-strip">🌲　🧑‍🚀　🪧　🗺️　📦　✨　📖　🏆</div><h1>🗺️ ARCHIVE OVERWORLD</h1><div class="world">
+<div class="cloud c1"></div><div class="cloud c2"></div>
+<div class="ground"></div><div class="grass"></div>
+<div class="tree" style="left:3%;top:30%">🌲</div><div class="tree" style="left:15%;top:38%;font-size:48px">🌳</div>
+<div class="tree" style="left:39%;top:31%">🌲</div><div class="tree" style="left:83%;top:31%">🌳</div>
+<div class="tree" style="left:91%;top:39%;font-size:50px">🌲</div>
+<div class="rock" style="left:24%;top:65%">🪨</div><div class="rock" style="left:52%;top:72%">🪨</div>
+<div class="rock" style="left:75%;top:67%">🪨</div>
+<div class="sign" style="left:4%;top:67%">WELCOME, AGENT</div>
+<div class="sign" style="right:3%;top:68%">LOST ARCHIVE →</div>
+<div class="path p1"></div><div class="path p2"></div><div class="path p3"></div>
+<div id="agent" class="agent" style="left:20%;top:60%"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="arm a1"></div><div class="arm a2"></div><div class="leg l1"></div><div class="leg l2"></div></div>
+${sectors.map((s,i)=>`<button class="location ${['people','society','ideas','change'][i]}" onclick="sector(${i})"><span class="npc">${s[1]}</span><b>${s[0]}</b><br><small>${s[2]}</small><br><span class="lock">${state.done.has(i)?'✓ SECTOR CLEARED':'CLICK TO ENTER'}</span></button>`).join('')}
+</div><div class="buttons"><button onclick="archive()">📖 VOCABULARY ARCHIVE</button>${[0,1,2,3].every(i=>state.done.has(i))?'<button onclick="finalMission()">🏆 FINAL MISSION</button>':''}</div>`}
+function levelView(){let s=sectors[state.sector];return `<div style="padding:18px;border:3px solid #243026;border-radius:16px;background:${['linear-gradient(135deg,#668f4d,#d6bd79)','linear-gradient(135deg,#4f6874,#d0b57b)','linear-gradient(135deg,#7a6b53,#e9d9a5)','linear-gradient(135deg,#55545d,#9e704b)'][state.sector]};color:#fff;box-shadow:0 7px 0 #243026"><h1>${s[1]} ${s[0]}</h1><p>${s[2]}</p><div class="decor-strip">🔎　🧩　🎯　🚀　⭐　📖　🔓</div><div class="levels">${['SCAN','DECODE','INVESTIGATE','DEPLOY'].map((x,i)=>`<div class="level ${i>state.level?'locked':''}"><div style="font-size:40px">${['🔎','🧩','🎯','🚀'][i]}</div><h3>LEVEL ${i+1}</h3><b>${x}</b><p>${i>state.level?'🔒 Locked':'Available'}</p><button ${i>state.level?'disabled':''} onclick="startLevel(${i})">ENTER</button></div>`).join('')}</div><div class="buttons"><button onclick="world()">🗺️ BACK TO MAP</button></div></div>`}
+function questionView(){let arr=words[state.sector],item=arr[state.q],correct=item[0];let opts=[correct,arr[(state.q+1)%5][0],arr[(state.q+2)%5][0],arr[(state.q+3)%5][0]].sort(()=>Math.random()-.5);return `<div class="question"><div style="border:3px solid #243026;border-radius:16px;padding:16px;background:${['linear-gradient(120deg,#6f9b52,#c5a86a)','linear-gradient(120deg,#5c7680,#b99162)','linear-gradient(120deg,#6e604d,#d8c68f)','linear-gradient(120deg,#4f5059,#a9784e)'][state.sector]};color:white;box-shadow:0 6px 0 #243026"><h1>LEVEL ${state.level+1} • ${['SCAN','DECODE','INVESTIGATE','DEPLOY'][state.level]}</h1><div class="progress"><i style="width:${(state.q/5)*100}%"></i></div><div class="panel" style="margin-top:20px"><h2>${['RECOVER THE WORD','DECODE THE CONTEXT','INVESTIGATE THE CONCEPT','DEPLOY THE WORD'][state.level]}</h2><p style="font-size:22px"><b>Which vocabulary word matches?</b></p><p style="font-size:21px">${item[1]}</p></div><div class="choices">${opts.map(o=>`<button class="choice" onclick="answer('${o}')">${o}</button>`).join('')}</div>${state.feedback?`<div class="feedback" style="background:${state.feedback.ok?'#a9d38f':'#e9aaa4'}">${state.feedback.msg}</div>`:''}<div class="buttons"><button onclick="levels()">↩ LEVELS</button></div></div>`}
+function archiveView(){return `<h1>📖 VOCABULARY ARCHIVE</h1><p>Recovered vocabulary from the four HUMSS sectors.</p><div class="archive">${words.flat().map(w=>`<div class="word ${state.archive.has(w[0])?'':'locked'}"><b>${state.archive.has(w[0])?'📖 '+w[0]:'🔒 UNKNOWN WORD'}</b><br><small>${state.archive.has(w[0])?w[1]:'Recover this word in a quest.'}</small></div>`).join('')}</div><div class="buttons"><button onclick="world()">🗺️ MAP</button></div>`}
+function finalView(){return `<div class="center"><div class="panel" style="max-width:900px"><h1>🏆 FINAL ARCHIVE RECOVERY</h1><p style="font-size:21px">All four sectors converge. Use your recovered vocabulary knowledge to restore the archive.</p><p>Choose the word that best fits an integrated HUMSS academic context:</p><div class="choices">${['ADVOCACY','EVIDENCE','TRANSFORMATION','PERSPECTIVE'].map(x=>`<button onclick="finalAnswer('${x}')">${x}</button>`).join('')}</div></div></div>`}
+function title(){state.screen='title';render()}function story(){state.screen='story';render()}function brief(){state.screen='brief';render()}function how(){state.screen='how';render()}function world(){state.screen='world';render()}function levels(){state.screen='levels';render()}function archive(){state.screen='archive';render()}
+function sector(i){state.sector=i;state.level=0;state.q=0;state.feedback=null;state.screen='levels';render();toast(sectors[i][0]+' entered!')}
+function startLevel(i){state.level=i;state.q=0;state.feedback=null;state.screen='question';render()}
+function answer(o){let correct=words[state.sector][state.q][0];if(o===correct){state.xp+=10;state.archive.add(correct);state.feedback={ok:true,msg:'✓ Correct! +10 XP — word recovered.'};setTimeout(()=>{state.feedback=null;if(state.q<4){state.q++;render()}else{state.q=0;if(state.level<3){state.level++;state.screen='levels';render();toast('Level cleared! Next level unlocked.')}else{state.done.add(state.sector);state.screen='levels';render();toast('Sector cleared!')}}},650)}else{state.feedback={ok:false,msg:'↻ Not quite. Review the clue and try again.'};render()}}
+function finalMission(){state.screen='final';render()}
+function finalAnswer(o){if(o==='EVIDENCE'){state.xp+=50;state.screen='complete';render();toast('Final mission complete! +50 XP')}else{toast('Try again — choose the term that supports a claim.')}}function toast(t){let d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+render();
+</script></body></html>
